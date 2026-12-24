@@ -1,0 +1,26 @@
+---
+import { jokes } from '../data/jokes';
+---
+
+<p class="joke" id="random-joke">{jokes[0]}</p>
+
+{/* Pages are prerendered, so pick in the browser to vary per visit. Inline so it runs before first paint. */}
+<script is:inline define:vars={{ jokes }}>
+	document.getElementById('random-joke').textContent =
+		jokes[Math.floor(Math.random() * jokes.length)];
+</script>
+
+<style>
+	.joke {
+		box-sizing: border-box;
+		max-width: 600px;
+		margin: 2rem auto 0;
+		padding: 1.25rem 1.5rem;
+		font-size: 1.1rem;
+		line-height: 1.6;
+		color: #fff;
+		background: #252525;
+		border: 1px solid #333;
+		border-radius: 12px;
+	}
+</style>
